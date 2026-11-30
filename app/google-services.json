@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "164068846285",
+    "project_id": "mylibrary-eyal",
+    "storage_bucket": "mylibrary-eyal.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:164068846285:android:80e886a6d51316d8a4d784",
+        "android_client_info": {
+          "package_name": "com.example.mylibrary"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAuVSYqAqXe6UCUXRGDCZb23W9iAPg8heQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
