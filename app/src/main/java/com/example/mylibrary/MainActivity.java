@@ -134,47 +134,52 @@ public class MainActivity extends AppCompatActivity {
         btnLoad.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                tvStatus.setText("טוען...");
-
-                db.collection("books").document("current").get()
-                        .addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
-                            @Override
-                            public void onSuccess(DocumentSnapshot doc) {
-                                if (!doc.exists()) {
-                                    tvStatus.setText("עוד אין ספר שמור");
-                                    return;
-                                }
-                                etBook.setText(doc.getString("title"));
-                                etAuthor.setText(doc.getString("author"));
-                                tvStatus.setText("נטען מהענן");
-                                Long pages = doc.getLong("pages");
-                                if (pages != null) {
-                                    etPages.setText(String.valueOf(pages));
-                                } else {
-                                    etPages.setText("");
-                                }
-                                Long read = doc.getLong("pagesRead");
-                                {
-                                    if(read != null)
-                                    {
-                                        etRead.setText(String.valueOf(read));
-                                    }
-                                    else {
-                                        etRead.setText("");
-                                    }
-                                }
-                            }
-                        })
-                        .addOnFailureListener(new OnFailureListener() {
-                            @Override
-                            public void onFailure(@NonNull Exception e) {
-                                tvStatus.setText("הטעינה נכשלה: " + e.getMessage());
-                            }
-                        });
+                loadBook();
             }
         });
 
+        loadBook();
     }
+void loadBook() {
+
+    tvStatus.setText("טוען...");
+
+    db.collection("books").document("current").get()
+            .addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
+                @Override
+                public void onSuccess(DocumentSnapshot doc) {
+                    if (!doc.exists()) {
+                        tvStatus.setText("עוד אין ספר שמור");
+                        return;
+                    }
+                    etBook.setText(doc.getString("title"));
+                    etAuthor.setText(doc.getString("author"));
+                    tvStatus.setText("נטען מהענן");
+                    Long pages = doc.getLong("pages");
+                    if (pages != null) {
+                        etPages.setText(String.valueOf(pages));
+                    } else {
+                        etPages.setText("");
+                    }
+                    Long read = doc.getLong("pagesRead");
+                    {
+                        if(read != null)
+                        {
+                            etRead.setText(String.valueOf(read));
+                        }
+                        else {
+                            etRead.setText("");
+                        }
+                    }
+                }
+            })
+            .addOnFailureListener(new OnFailureListener() {
+                @Override
+                public void onFailure(@NonNull Exception e) {
+                    tvStatus.setText("הטעינה נכשלה: " + e.getMessage());
+                }
+            });
+}
     private void showProgress(long pagesRead, long pages) {
         long percent = pagesRead * 100 / pages;
         tvStatus.setText("קראת " + pagesRead + " מתוך " + pages + " עמודים (" + percent + "%)");
